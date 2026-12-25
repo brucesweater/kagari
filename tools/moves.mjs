@@ -1,0 +1,5 @@
+// node tools/shot.mjs dist/index.html --query "silent=1&auto=kiln&at=150,0&time=17.6" --wait "window.KG&&KG.ready" --steps tools/moves.mjs --timeout 170000 : casts every move of every fighter, saves one picture each
+export default async ({ ev, shot, sleep, log }) => {
+  const only = process.env.F ? process.env.F.split(',') : ['kiln', 'stone', 'kite', 'tide', 'bell', 'mend']; await ev('KG.step(1.5)');
+  for (const f of only) { await ev(`K.player.setFighter ? K.player.setFighter('${f}') : K.startPlay('${f}')`); await ev('KG.step(.4)');
+    for (const s of ['lmb', 'q', 'e', 'r', 'f']) { const r = await ev(`(()=>{const p=K.game.player;p.ki=100;p.hp=p.hpMax;for(const k in p.cd)p.cd[k]=0;p.dead=false;K.player.aim(p);const b=K.game.stats.broken||0;const ok=K.powers.cast(p,'${s}','down');KG.step(${s === 'lmb' ? .22 : s === 'f' ? 2.2 : .95});return [ok,K.powers.live.length,K.brk?K.brk.bodies.length:-1,p.p.map(v=>+v.toFixed(1)),+(K.prof&&K.prof.brk||0)]})()`); log(f, s, JSON.stringify(r)); await shot(`shots/mv-${f}-${s}.jpg`); await ev(`K.powers.cast(K.game.player,'${s}','up');KG.step(.9)`); } } };

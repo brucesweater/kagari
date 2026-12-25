@@ -1,0 +1,4 @@
+export default async ({ ev, shot, sleep, log }) => {
+  const run = async s => { for (let i = 0; i < s * 4; i++) { await ev('KG.step(.25)'); await sleep(25); } }, cnt = () => ev(`(()=>{let n=0,t=0;const c=K.world.col(Math.floor(K._t[0]*4/32),Math.floor(K._t[2]*4/32));if(!c||!c.o)return null;for(let i=0;i<c.o.length;i++){if(c.o[i]){t++;if(!c.d[i])n++;}}return {missing:n,of:t}})()`);
+  await run(1); await ev(`(()=>{const p=K.game.player;K.player.aim(p);K._t=p.aim.p.slice();K.brk.sphere(K._t[0],K._t[1],K._t[2],4.5,7,{by:p,debris:.6});})()`); await run(4); log('after the blast', JSON.stringify(await cnt())); await shot('shots/mend-1.jpg');
+  log('cast', await ev(`(()=>{const p=K.game.player;p.ki=100;p.cd.q=0;p.aim.p=K._t.slice();p.aim.hit={p:K._t.slice(),n:[0,1,0]};return K.powers.cast(p,'q','down')})()`)); await run(1.2); await shot('shots/mend-2.jpg'); await run(5); log('after mending', JSON.stringify(await cnt())); await shot('shots/mend-3.jpg'); };

@@ -1,0 +1,8 @@
+'use strict';
+/* A bare menu and status line, used only when the real interface (41-ui.js) is missing. */
+if (K.IS_PAGE) addEventListener('load', () => setTimeout(() => {
+  if (K.ui || (K.flags && K.flags.auto)) return; const N = { kiln: 'Tane 种 · fire and glass', stone: 'Iwao 岩 · lifts buildings', kite: 'Nagi 凪 · flight and lightning', tide: 'Mio 澪 · water and ice', bell: 'Bon 梵 · sound', mend: 'Tsugu 继 · repairs with gold' };
+  const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;display:grid;place-content:center;gap:10px;background:rgba(14,18,32,.55);color:#f4e6c6;font:17px/1.5 system-ui;text-align:center;z-index:9'; d.innerHTML = '<h1 style="font:600 54px serif;margin:0">KAGARI 篝之国</h1><p style="margin:0 0 8px">Choose a ninja. WASD move, mouse look, Space jump, Shift sprint, click attack, Q E R F powers.</p>';
+  for (const id in N) { const b = document.createElement('button'); b.textContent = N[id]; b.style.cssText = 'font:inherit;padding:11px 18px;background:#1c2540;color:#f4e6c6;border:1px solid #c9973f;cursor:pointer'; b.onclick = () => { d.remove(); K.startPlay(id); }; d.append(b); } document.body.append(d);
+  const h = document.createElement('div'); h.style.cssText = 'position:fixed;left:16px;bottom:14px;color:#f4e6c6;font:15px system-ui;text-shadow:0 1px 3px #000;z-index:8'; document.body.append(h); setInterval(() => { const p = K.game.player; if (p) h.textContent = `Health ${Math.round(p.hp)}   Ember ${Math.round(p.ki)}   ` + ['q', 'e', 'r', 'f'].map(s => s.toUpperCase() + (p.cd[s] > 0 ? ' ' + p.cd[s].toFixed(1) : ' ready')).join('   '); }, 150);
+}, 1500));
